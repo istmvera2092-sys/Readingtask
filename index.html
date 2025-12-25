@@ -474,6 +474,7 @@ box-shadow: 0 0 8px rgba(255,255,255,.35);
                 <option value="easy">Easy (CVC)</option>
                 <option value="medium">Medium (magic e + qu + CVC)</option>
                 <option value="hard">Hard (ee/ie/oe/ue + all above)</option>
+				<option value="super">Super Hard (any decodable words)</option> 
               </select>
             </div>
             <div>
@@ -598,11 +599,55 @@ box-shadow: 0 0 8px rgba(255,255,255,.35);
       { w: "true", p: "ue" },
       { w: "glue", p: "ue" },
     ];
+// Super Hard: mixed phonics (decodable only, no irregular/tricky words)
+const WORDS_SUPER = [
+  // digraphs
+  { w: "ship", p: "sh" }, { w: "wish", p: "sh" }, { w: "cash", p: "sh" },
+  { w: "chin", p: "ch" }, { w: "chat", p: "ch" }, { w: "chop", p: "ch" },
+  { w: "thin", p: "th" }, { w: "bath", p: "th" }, { w: "this", p: "th" },
+
+  // vowel teams (keep to common, readable ones)
+  { w: "rain", p: "ai" }, { w: "train", p: "ai" },
+  { w: "play", p: "ay" }, { w: "stay", p: "ay" },
+  { w: "boat", p: "oa" }, { w: "goat", p: "oa" },
+  { w: "seat", p: "ea" }, { w: "meat", p: "ea" },
+
+  // igh
+  { w: "light", p: "igh" }, { w: "night", p: "igh" },
+
+  // oo (long /uː/ only — avoid book/look)
+  { w: "moon", p: "oo" }, { w: "soon", p: "oo" },
+
+  // r-controlled (regular)
+  { w: "car", p: "ar" }, { w: "park", p: "ar" },
+  { w: "fork", p: "or" }, { w: "storm", p: "or" },
+
+  // common blends (still decodable)
+  { w: "stop", p: "st-" }, { w: "flag", p: "fl-" },
+  { w: "brush", p: "br-" }, { w: "clap", p: "cl-" },
+  
+  // aw / al / au / ou / wr / ph / kn
+{ w: "saw",   p: "aw" }, { w: "paw",   p: "aw" }, { w: "claw",  p: "aw" },
+
+{ w: "talk",  p: "al" }, { w: "walk",  p: "al" }, { w: "chalk", p: "al" },
+
+{ w: "haul",  p: "au" }, { w: "fault", p: "au" }, { w: "pause", p: "au" },
+
+{ w: "sound", p: "ou" }, { w: "round", p: "ou" }, { w: "cloud", p: "ou" },
+
+{ w: "wrap",  p: "wr" }, { w: "write", p: "wr" }, { w: "wrong", p: "wr" },
+
+{ w: "phone", p: "ph" }, { w: "photo", p: "ph" }, { w: "graph", p: "ph" },
+
+{ w: "knit",  p: "kn" }, { w: "knot",  p: "kn" }, { w: "kneel", p: "kn" }, { w: "knife", p: "kn" },
+];
 
     const LEVELS = {
       easy: { name: "Easy", words: WORDS_EASY },
       medium: { name: "Medium", words: [...WORDS_EASY, ...WORDS_MEDIUM_ONLY] },
       hard: { name: "Hard", words: [...WORDS_EASY, ...WORDS_MEDIUM_ONLY, ...WORDS_HARD_ONLY] },
+	  super: { name: "Super Hard", words: [...WORDS_EASY, ...WORDS_MEDIUM_ONLY, ...WORDS_HARD_ONLY, ...WORDS_SUPER] },
+
     };
 
     // ============================
